@@ -1,0 +1,204 @@
+
+/* styles.scss — SCSS source with variables, mixins, extend, and nesting */
+$primary: #2a7ae2;
+$accent: #ff6a3d;
+$bg: #f7f9fc;
+$text: #1f2937;
+$muted: #6b7280;
+$radius: 16px;
+$space: 16px;
+$shadow: 0 8px 24px rgba(0,0,0,.08);
+$maxw: 1100px;
+
+@mixin container {
+  max-width: $maxw;
+  margin: 0 auto;
+  padding: 0 $space;
+}
+
+@mixin flex-center($gap: 12px) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $gap;
+}
+
+@mixin button($bgc: $primary) {
+  background: $bgc;
+  color: white;
+  border: 0;
+  border-radius: $radius;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+  &:hover { transform: translateY(-1px); }
+  &:active { transform: translateY(0); }
+}
+
+%card {
+  background: white;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: $space;
+}
+
+html { scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: $text;
+  background: $bg;
+  line-height: 1.6;
+}
+
+.skiplink { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
+  &:focus { position: static; width:auto; height:auto; padding:6px; background:#000; color:#fff; }
+}
+
+header.site {
+  position: sticky; top: 0; z-index: 10;
+  background: white; box-shadow: $shadow;
+  nav {
+    @include container;
+    @include flex-center(16px);
+    justify-content: space-between;
+    .brand { @include flex-center(8px);
+      img { width:34px; height:34px; border-radius:8px; }
+      strong { color: $primary; }
+    }
+    ul { list-style: none; @include flex-center(10px);
+      li { a { padding: 10px 12px; border-radius: 10px; text-decoration: none; color: $text;
+        &:hover, &.active { background: rgba(42,122,226,.1); color: $primary; }
+      }}
+    }
+  }
+}
+
+.hero {
+  @extend %card;
+  @include container;
+  margin-top: 18px;
+  background: linear-gradient(180deg, rgba(42,122,226,.06), rgba(255,255,255,.9));
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: center;
+  .hero-media {
+    position: relative;
+    min-height: 220px;
+    .pin { position:absolute; right:12px; top:12px; width:16px; height:16px; background:$accent; border-radius:50%; }
+  }
+  .hero-text {
+    h1 { margin:0; }
+    p.lead { color:$muted; }
+    .actions { @include flex-center(12px);
+      a.btn { @include button($accent); text-decoration:none; }
+    }
+  }
+}
+
+.grid {
+  @include container;
+  margin-top: 24px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  .card { @extend %card; }
+}
+
+.gallery {
+  @include container;
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, 1fr);
+  figure {
+    @extend %card;
+    margin: 0;
+    img { width: 100%; height: auto; display:block; border-radius: 12px; }
+    figcaption { font-size: 14px; color: $muted; }
+  }
+}
+
+aside.fact {
+  @extend %card;
+  float: left;
+  width: 300px;
+  margin: 16px 24px 12px 0;
+  shape-outside: circle(50%);
+  clip-path: circle(50%);
+  background: radial-gradient(circle at 30% 30%, rgba(255,106,61,.15), white);
+  p { margin:0; }
+}
+
+table.events {
+  width: 100%;
+  border-collapse: collapse;
+  thead { background: rgba(42,122,226,.1); }
+  th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align:left; }
+  tbody tr:hover { background: #f5f7fb; }
+}
+
+form.contact {
+  @include container;
+  @extend %card;
+  display: grid;
+  gap: 12px;
+  .row {display:grid; gap:12px; grid-template-columns: repeat(2, 1fr);}
+  fieldset { border:1px dashed #d1d5db; border-radius: 12px; padding: 12px; }
+  label { display:block; font-weight:600; }
+  input, textarea, select {
+    width:100%; padding:10px; border:1px solid #d1d5db; border-radius: 10px; outline:none;
+  }
+  input:focus, textarea:focus { border-color: $primary; box-shadow: 0 0 0 3px rgba(42,122,226,.2); }
+  input:invalid { border-color: #ef4444; }
+  input:valid { border-color: #10b981; }
+  .actions { @include flex-center(10px); justify-content:flex-end;
+    button { @include button(); }
+  }
+}
+
+footer.site {
+  margin-top: 36px;
+  padding: 24px 0;
+  background: #0b1220;
+  color: #c7d2fe;
+  a { color: #fff; }
+  .container { @include container; @include flex-center(18px); justify-content:space-between; flex-wrap: wrap; }
+  address { font-style: normal; }
+}
+
+.badge { display:inline-block; padding:4px 10px; border-radius: 999px; font-size: 12px; background: rgba(42,122,226,.1); color:$primary; }
+
+.to-top { position: fixed; right: 12px; bottom: 12px; padding:10px 12px; background:$primary; color:#fff; border-radius: 999px; text-decoration:none; }
+
+/* South Park extra page */
+.park {
+  @include container;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  .kid {
+    @extend %card;
+    text-align: center;
+    .head { width: 120px; height:120px; border-radius: 50%; margin: 0 auto; position: relative; background: #ffe0bd; }
+    .body { width: 150px; height:120px; margin: -20px auto 0; border-radius: 20px; position: relative; }
+    .eyes { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); width: 84px; display:flex; gap:4px; 
+      .e { width:40px; height:40px; background:#fff; border-radius:50%; position:relative;
+        &:after { content:''; position:absolute; width:10px; height:10px; background:#000; border-radius:50%; top:14px; left:14px; }
+      }
+    }
+    .label { margin-top: 8px; font-weight: 700; }
+    &.cartman .body { background:#e74c3c; }
+    &.kyle .body { background:#f97316; }
+    &.stan .body { background:#8b5cf6; }
+    &.kenny .body { background:#f59e0b; }
+  }
+}
+
+/* Sticky footer */
+html, body { height: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; }
+footer.site { margin-top: auto; }

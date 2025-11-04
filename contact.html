@@ -1,0 +1,92 @@
+<!doctype html><html lang="ru" id="top"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Волноваха — учебный сайт</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="image" href="img/hero.svg">
+</head>
+<body>
+
+<header class="site" role="banner">
+  <a class="skiplink" href="#main">Skip to content</a>
+  <nav aria-label="Primary">
+    <div class="brand"><img src="img/logo.svg" alt="Logo"><strong>Волноваха</strong><span class="badge">Вариант 14</span></div>
+    <ul>
+      <li><a href="index.html" class="">Главная</a></li>
+      <li><a href="history.html" class="">История</a></li>
+      <li><a href="infrastructure.html" class="">Инфраструктура</a></li>
+      <li><a href="culture.html" class="">Культура</a></li>
+      <li><a href="contact.html" class="active">Связь</a></li>
+      <li><a href="about.html" class="">О разработчике</a></li>
+      <li><a href="southpark.html">South&nbsp;Park +CSS</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <h1 class="container">Форма обратной связи</h1>
+  <form class="contact" action="#" method="post" oninput="chars.value=message.value.length">
+    <div class="row">
+      <p>
+        <label for="name">Имя</label>
+        <input id="name" name="name" required minlength="2" placeholder="Ваше имя" autocomplete="name">
+      </p>
+      <p>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="name@example.com">
+      </p>
+    </div>
+
+    <fieldset>
+      <legend>Тема обращения</legend>
+      <label><input type="radio" name="topic" value="question" required> Вопрос</label>
+      <label><input type="radio" name="topic" value="proposal"> Предложение</label>
+      <label><input type="radio" name="topic" value="other"> Другое</label>
+    </fieldset>
+
+    <p>
+      <label for="priority">Приоритет</label>
+      <select id="priority" name="priority">
+        <option>Обычный</option>
+        <option>Высокий</option>
+        <option>Низкий</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="message">Сообщение <small>(<output name="chars" for="message">0</output> символов)</small></label>
+      <textarea id="message" name="message" required minlength="10" maxlength="500" placeholder="Текст сообщения..."></textarea>
+    </p>
+
+    <p>
+      <label for="site">Сайт (необязательно)</label>
+      <input id="site" name="site" type="url" placeholder="https://">
+    </p>
+
+    <p>
+      <label for="tag">Тег</label>
+      <input list="tags" id="tag" name="tag" placeholder="выберите/введите">
+      <datalist id="tags">
+        <option value="Сотрудничество">
+        <option value="Ошибка на сайте">
+        <option value="Благодарность">
+      </datalist>
+    </p>
+
+    <div class="actions">
+      <button type="submit">Отправить</button>
+      <button type="reset">Сбросить</button>
+    </div>
+  </form>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <address>Учебный проект: <a href="https://github.com">GitHub</a>. Email: <a href="mailto:student@example.com">student@example.com</a></address>
+    <small>&copy; 2025 City History Site. <bdi dir="ltr">RU</bdi></small>
+  </div>
+</footer>
+<a class="to-top" href="#top" title="Вверх">↑</a>
+
+<script src="js/main.js"></script>
+</body></html>

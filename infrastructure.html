@@ -1,0 +1,87 @@
+<!doctype html><html lang="ru" id="top"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Волноваха — учебный сайт</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="image" href="img/hero.svg">
+</head>
+<body>
+
+<header class="site" role="banner">
+  <a class="skiplink" href="#main">Skip to content</a>
+  <nav aria-label="Primary">
+    <div class="brand"><img src="img/logo.svg" alt="Logo"><strong>Волноваха</strong><span class="badge">Вариант 14</span></div>
+    <ul>
+      <li><a href="index.html" class="">Главная</a></li>
+      <li><a href="history.html" class="">История</a></li>
+      <li><a href="infrastructure.html" class="active">Инфраструктура</a></li>
+      <li><a href="culture.html" class="">Культура</a></li>
+      <li><a href="contact.html" class="">Связь</a></li>
+      <li><a href="about.html" class="">О разработчике</a></li>
+      <li><a href="southpark.html">South&nbsp;Park +CSS</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <h1 class="container">Инфраструктура и транспорт</h1>
+
+  <section class="grid">
+    <article class="card">
+      <h2>Географическое положение</h2>
+      <p>Волноваха находится в степной части Приазовья. Рельеф равнинный, высоты незначительные.</p>
+      <p>Климат умеренно континентальный, <bdi>осадки ~450 мм/год</bdi>. <bdo dir="rtl">демонстрация bdo</bdo></p>
+    </article>
+    <article class="card">
+      <h2>Административное деление</h2>
+      <p>В состав городской общины входят прилегающие поселения (учебный пример).</p>
+      <ul>
+        <li>Центральный район</li>
+        <li>Северный район</li>
+        <li>Южный район</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h2>Общественный транспорт</h2>
+      <p>Городские и пригородные маршруты: автобус, маршрутное такси. Железнодорожные пригородные направления.</p>
+      <figure>
+        <img src="img/bus.svg" alt="Схема автобусного маршрута" width="240" height="260" usemap="#busmap">
+        <figcaption>Схематичный план линий</figcaption>
+      </figure>
+      <map name="busmap">
+        <area shape="circle" coords="60,120,20" href="#" alt="Депо">
+        <area shape="rect" coords="220,60,280,120" href="#" alt="Центр">
+        <area shape="poly" coords="400,180,460,200,420,230" href="#" alt="Юг">
+      </map>
+    </article>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h2>Карта</h2>
+      <iframe title="Карта Волновахи" src="https://www.google.com/maps?q=Volnovakha&output=embed" width="100%" height="320" loading="lazy"></iframe>
+    </article>
+    <article class="card">
+      <h2>Медиа</h2>
+      <p>Поддержка тегов <code>&lt;audio&gt;</code> и <code>&lt;video&gt;</code>:</p>
+      <audio controls>
+        <source src="media/sample.mp3" type="audio/mpeg">
+        Ваш браузер не поддерживает аудио.
+      </audio>
+      <video controls width="320">
+        <source src="media/sample.mp4" type="video/mp4">
+      </video>
+      <p><small>Файлы являются заглушками для демонстрации тегов.</small></p>
+    </article>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <address>Учебный проект: <a href="https://github.com">GitHub</a>. Email: <a href="mailto:student@example.com">student@example.com</a></address>
+    <small>&copy; 2025 City History Site. <bdi dir="ltr">RU</bdi></small>
+  </div>
+</footer>
+<a class="to-top" href="#top" title="Вверх">↑</a>
+
+</body></html>

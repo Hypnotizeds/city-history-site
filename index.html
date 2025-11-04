@@ -1,0 +1,90 @@
+<!doctype html><html lang="ru" id="top"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Волноваха — учебный сайт</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="image" href="img/hero.svg">
+</head>
+<body>
+
+<header class="site" role="banner">
+  <a class="skiplink" href="#main">Skip to content</a>
+  <nav aria-label="Primary">
+    <div class="brand"><img src="img/logo.svg" alt="Logo"><strong>Волноваха</strong><span class="badge">Вариант 14</span></div>
+    <ul>
+      <li><a href="index.html" class="active">Главная</a></li>
+      <li><a href="history.html" class="">История</a></li>
+      <li><a href="infrastructure.html" class="">Инфраструктура</a></li>
+      <li><a href="culture.html" class="">Культура</a></li>
+      <li><a href="contact.html" class="">Связь</a></li>
+      <li><a href="about.html" class="">О разработчике</a></li>
+      <li><a href="southpark.html">South&nbsp;Park +CSS</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <h1><mark>Волноваха</mark> — краткое знакомство</h1>
+      <p class="lead">Город-узел на железной дороге, расположенный в степной зоне Приазовья. Ниже — краткая справка, интерактивная галерея,<wbr> факты и карта.</p>
+      <div class="actions"><a class="btn" href="#gallery">Перейти к галерее</a> <a class="btn" href="history.html">История</a></div>
+      <p>Население: <data value="20000">~20 тыс.</data>. Координаты: <code>47.60°N, 37.49°E</code>.</p>
+      <p>Индекс развития инфраструктуры: <meter min="0" max="100" value="62" optimum="85">62/100</meter></p>
+      <p>Загрузка фотографий: <progress max="100" value="70">70%</progress></p>
+    </div>
+    <div class="hero-media">
+      <div class="pin" aria-hidden="true"></div>
+      <img src="img/hero.svg" alt="Стилизованный пейзаж Волновахи" width="640" height="320">
+    </div>
+  </section>
+
+  <aside class="fact" aria-label="Факт дня">
+    <p><strong>Факт:</strong> <q>Волноваха выросла вокруг железнодорожной станции конца XIX века.</q> <time datetime="1890">1890-е</time></p>
+  </aside>
+
+  <section class="grid" aria-labelledby="facts">
+    <h2 id="facts">Коротко о городе</h2>
+    <article class="card"><h3>География</h3><p>Степной рельеф, близость к Приазовью. Климат умеренно континентальный.</p></article>
+    <article class="card"><h3>Экономика</h3><p>Транспорт, переработка сельхозпродукции, сфера услуг.</p></article>
+    <article class="card"><h3>Транспорт</h3><p>Ключевой железнодорожный узел. Автомагистрали регионального значения.</p></article>
+  </section>
+
+  <section id="gallery" class="gallery" aria-labelledby="gal">
+    <h2 id="gal" class="sr-only">Галерея</h2>
+    <figure><img src="img/p1.svg" alt="Площадь и вокзал"><figcaption>Вокзал и площадь</figcaption></figure>
+    <figure><img src="img/p2.svg" alt="Улица"><figcaption>Городская улица</figcaption></figure>
+    <figure><img src="img/p3.svg" alt="Парк"><figcaption>Парк</figcaption></figure>
+    <figure><img src="img/p4.svg" alt="Памятник"><figcaption>Памятник</figcaption></figure>
+    <figure><img src="img/p5.svg" alt="Окраина"><figcaption>Окраина</figcaption></figure>
+    <figure><img src="img/p6.svg" alt="Ж/д пути"><figcaption>Ж/д узел</figcaption></figure>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h3>Встроенная карта</h3>
+      <p>Ниже — карта (через <kbd>&lt;iframe&gt;</kbd>). Для интерактивности нужен интернет.</p>
+      <div class="card"><iframe title="Карта Волновахи" src="https://www.google.com/maps?q=Volnovakha&output=embed" width="100%" height="280" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </article>
+    <article class="card">
+      <h3>Полезные ссылки</h3>
+      <ul>
+        <li><a href="history.html">Историческая справка</a></li>
+        <li><a href="infrastructure.html">Инфраструктура</a></li>
+        <li><a href="culture.html">Культура и искусство</a></li>
+      </ul>
+      <details><summary>Как верстался сайт</summary><p>Семантические теги, адаптивная сетка, SCSS со смешениями и наследованием.</p></details>
+    </article>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <address>Учебный проект: <a href="https://github.com">GitHub</a>. Email: <a href="mailto:student@example.com">student@example.com</a></address>
+    <small>&copy; 2025 City History Site. <bdi dir="ltr">RU</bdi></small>
+  </div>
+</footer>
+<a class="to-top" href="#top" title="Вверх">↑</a>
+
+<script src="js/main.js"></script>
+</body></html>
